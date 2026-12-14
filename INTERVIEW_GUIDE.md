@@ -22,7 +22,11 @@
 
 [结构化输出修复](https://github.com/lizhikeer/hengnao-autonomous-agent/pull/56) · [复验记录](https://github.com/lizhikeer/hengnao-autonomous-agent/pull/68)
 
-## AgentDeck 的任务中断
+## AgentDeck 的任务中断与验收
+
+**进程正常退出，为什么还要单独验收？**
+
+退出码只能说明进程怎样结束。任务是否达标，还要根据创建任务时写下的要求逐项核对。运行摘要把进程结果、变更文件和人工判断分别保存。在这张[受控演示截图](https://github.com/chensz-u/agentdeck/blob/main/docs/assets/agentdeck-acceptance-summary.png)中，进程正常退出，人工验收通过，任务仍处于待审查状态。后续合并由使用者决定。
 
 **任务执行到一半断开，磁盘上的修改怎么办？**
 
@@ -48,6 +52,14 @@
 
 在 Campus Resale 团队项目之外，我用 Python 和 FastAPI 做了发布辅助实验。模型返回的建议先通过 Pydantic 校验，再和规则结果合并。规则判为高风险时，模型不能调低风险等级。超时、缺少配置或返回结构不合格时，系统使用规则结果，并向前端返回稳定的原因码。40 条固定样例用于回放这些分支。
 
+### 研究简报的重复条目与时间范围
+
+[AI Research Radar](https://github.com/chensz-u/ai-research-radar) 定时采集多个来源，同一个 URL 可能在几次采集中反复出现。写入前先查 URL，并分别统计新增、重复和无效条目。这个办法适合重复采集同一网址，无法识别用不同网址发布的同一篇论文。
+
+[报告服务](https://github.com/chensz-u/ai-research-radar/blob/main/backend/app/services/report_service.py)会复用同类型、同起止日期的已有报告。指定日期范围没有记录时，会选取最近的条目。因此读者需要核对原始时间，特别是在使用简报统计当日新增数量时。
+
 ### 能耗数据的时间与精度
 
-[公开演示版](https://github.com/chensz-u/building-energy-ai-mvp)用小样本演示工具调用。我还用 BDG2 公开数据子集验证了时间和精度处理。源数据使用美国东部本地时间，直接追加 `Z` 会改变查询窗口。我先按 `America/New_York` 解释时间，再转为 UTC，并将数据库读数精度调整到四位小数，核对 CSV 与数据库结果。2,184 个电表时点中，2,180 个匹配到气温记录。
+[Building Energy](https://github.com/chensz-u/building-energy-ai-mvp) 的电表记录以纽约当地时间划分季度。直接追加 `Z` 会改变查询窗口。我先按 `America/New_York` 解释时间，再转为 UTC。第一季度的记录由此跨到 UTC 的 4 月 1 日，日聚合共有 92 个日期。
+
+2,184 个电表时点中，2,180 个匹配到气温。我把数据库字段精度调整为四位小数，核对这批记录在 CSV 和数据库中的用电量合计。两条路径都得到 461.5294 kWh。[数据处理记录](https://github.com/chensz-u/building-energy-ai-mvp/blob/main/docs/evidence/public-data-closeout-v1.md)还列出了 75 条超过统计阈值的读数。样本里没有设备故障标签，不能据此计算故障识别准确率。

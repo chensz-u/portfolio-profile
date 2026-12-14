@@ -1,6 +1,6 @@
 # 陈盛漳 · AI 应用开发与 Rust 系统研发
 
-我用 Python 和 TypeScript 开发故障排查助手、日志分析智能体和 Codex 任务控制台，也用 Rust 参与 RISC-V 教学内核开发。下面列出了我负责的功能、对应代码和验证方法。
+我用 Python 和 TypeScript 开发智能体、开发者工具和数据服务，也用 Rust 参与 RISC-V 教学内核开发。这里收录了我的个人项目和在团队仓库中合入的代码。
 
 [项目与代码索引](PORTFOLIO_EVIDENCE.md) · [工程案例与复盘](INTERVIEW_GUIDE.md)
 
@@ -24,9 +24,9 @@
 
 个人项目，使用 TypeScript、Next.js、SSE 和 Git worktree。
 
-每个隔离任务都有独立工作目录和起始提交。用户可以查看运行事件、回答问题，再按起始提交检查差异。任务中断时保留现场，清理前检查未提交的修改。
+为每个隔离任务记录起始提交，把运行事件、文件差异和人工验收放在同一页。即使进程正常退出，审查者仍能依据预先写下的标准判断结果，记录未通过的原因。任务中断时保留工作区供检查。
 
-[工作目录管理](https://github.com/chensz-u/agentdeck/blob/main/src/lib/services/worktree-service.ts) · [从创建到清理的浏览器测试](https://github.com/chensz-u/agentdeck/blob/main/e2e/worktree-v2.spec.ts)
+[验收截图](https://github.com/chensz-u/agentdeck/blob/main/docs/assets/agentdeck-acceptance-summary.png) · [90 秒演示](https://github.com/chensz-u/agentdeck/blob/main/docs/demo/90-second-demo.md) · [验收逻辑](https://github.com/chensz-u/agentdeck/blob/main/src/lib/services/task-acceptance-service.ts)
 
 ### [AhaCore](https://github.com/Snowed-night/AhaCore) · Rust 教学内核
 
@@ -34,12 +34,25 @@
 
 [内存映射与调度 PR #4](https://github.com/Snowed-night/AhaCore/pull/4) · [跨页写回 PR #1](https://github.com/Snowed-night/AhaCore/pull/1)
 
+## 数据应用
+
+### [AI Research Radar](https://github.com/chensz-u/ai-research-radar) · AI 研究动态看板
+
+把 arXiv 论文、GitHub 项目和 Hugging Face 模型发布整理成统一条目，按 URL 去重，用 FastAPI 提供查询和报告接口。Next.js 看板可以浏览不同类型的条目，Markdown 简报保留原始来源。仓库附带示例数据，首次运行无需模型密钥。
+
+[去重逻辑](https://github.com/chensz-u/ai-research-radar/blob/main/backend/app/services/dedup_service.py) · [报告生成](https://github.com/chensz-u/ai-research-radar/blob/main/backend/app/services/report_service.py) · [报告 API 测试](https://github.com/chensz-u/ai-research-radar/blob/main/backend/tests/test_reports_api.py)
+
+### [Building Energy](https://github.com/chensz-u/building-energy-ai-mvp) · 建筑能耗分析
+
+用 Python 和 PostgreSQL 处理 BDG2 一栋建筑的季度数据。2,184 个电表时点中有 4 个缺少气温，余下 2,180 条用于趋势、异常高值和温度关联分析。接口同时返回计算依据和查询范围，便于复核结果。
+
+[数据处理记录](https://github.com/chensz-u/building-energy-ai-mvp/blob/main/docs/evidence/public-data-closeout-v1.md) · [分析工具](https://github.com/chensz-u/building-energy-ai-mvp/blob/main/app/tools.py) · [离线演示](https://github.com/chensz-u/building-energy-ai-mvp/blob/main/scripts/run_interview_demo.py)
+
 ## 其他实践
 
 | 方向 | 项目与个人工作 |
 | --- | --- |
 | 后端与数据 | [Log AI Assistant](https://github.com/Dlalmlurn/log-ai-assistant) · 在团队项目中实现异常事件构建，记录行为相对基线的偏差。 |
 | 商品发布 | [Campus Resale](https://github.com/Dlalmlurn/campus-resale) · 参与卖家发布、审核状态管理和 AI 辅助提醒。 |
-| 工具调用 | [Building Energy](https://github.com/chensz-u/building-energy-ai-mvp) · 用 PostgreSQL 查询和三个分析工具回答能耗问题，返回计算依据。 |
 | 主动建图 | [ActiveSGM + Qwen](https://github.com/chensz-u/ActiveSGM-Qwen-Planner) · 在已有规划器的候选视点中做受约束的选择，记录模型建议与最终决策。 |
 | 机器人仿真 | [C5 自主探索](https://github.com/chensz-u/Aerial_Autonomy_Challenge/tree/main/src/c5_autonomous_exploration) · 在比赛方提供的仿真环境上集成自主探索模块和 Diff-Planner。 |
