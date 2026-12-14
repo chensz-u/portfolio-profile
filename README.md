@@ -4,15 +4,22 @@
 
 [项目与代码索引](PORTFOLIO_EVIDENCE.md) · [工程案例与复盘](INTERVIEW_GUIDE.md)
 
-## 代表项目
+## 主项目 · [IssuePilot V5](https://github.com/chensz-u/issuepilot) · GitHub Actions 故障调查助手
 
-### [IssuePilot](https://github.com/chensz-u/issuepilot) · GitHub 故障排查助手
+个人项目 · Python、FastAPI、LangGraph、SQLite、React
 
-个人项目，使用 Python、FastAPI、LangGraph 和 SQLite。
+给出一次失败的 GitHub Actions 运行，IssuePilot 会读取失败提交当时的工作流，定位出错步骤，列出复验命令、工作目录和证据链接。遇到环境安装失败或多条命令都可能适用时，系统会请人核对。审批后也不会自动执行命令。
 
-输入故障描述后，工作流从仓库文档、Issue、失败的 Actions 运行、近期提交和源码中收集证据。每条建议都能回到对应来源。证据不足或工具报错时，系统阻止批准。服务重启后，待审批任务可以从检查点继续。
+我用同一组 **8 个公开 CI 故障**离线对比两个版本，覆盖 Python、TypeScript 和 Rust。V5 在 7 例中选对命令，另 1 例正确提示人工核对运行环境。
 
-[界面截图](https://github.com/chensz-u/issuepilot/blob/main/docs/assets/issuepilot-v4.png) · [调查流程](https://github.com/chensz-u/issuepilot/blob/main/src/issuepilot/investigation_graph.py) · [恢复与并发审批测试](https://github.com/chensz-u/issuepilot/blob/main/tests/test_investigation_graph.py) · [6 个合成案例的评测结果](https://github.com/chensz-u/issuepilot/blob/main/docs/evidence/investigation-evaluation.json)
+| 回放指标 | V4 | V5 |
+| --- | ---: | ---: |
+| 验证动作和工作目录匹配 | 3/8 | **8/8** |
+| 草稿命中关键证据（失败运行、对应版本的工作流） | 8/16 | **16/16** |
+
+[90 秒演示](https://github.com/chensz-u/issuepilot/blob/main/docs/demo/90-second-demo.md) · [Rust 故障回放截图](https://github.com/chensz-u/issuepilot/blob/main/docs/assets/issuepilot-v5.png) · [逐例结果与评分方法](https://github.com/chensz-u/issuepilot/blob/main/docs/evidence/historical-replay.md) · [验证方案生成代码](https://github.com/chensz-u/issuepilot/blob/main/src/issuepilot/planning.py)
+
+## 其他代表项目
 
 ### [恒脑日志分析智能体](https://github.com/lizhikeer/hengnao-autonomous-agent) · 调查工作流与评测
 

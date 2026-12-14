@@ -2,12 +2,20 @@
 
 [回到作品集](README.md) · [阅读工程复盘](INTERVIEW_GUIDE.md)
 
-## AI 应用与开发工具
+## [IssuePilot V5](https://github.com/chensz-u/issuepilot) · 从失败运行到验证方案
+
+| 要核对的问题 | 实现与证据 |
+| --- | --- |
+| 如何找到故障发生时的配置？ | [GitHub 读取工具](https://github.com/chensz-u/issuepilot/blob/main/src/issuepilot/investigation_tools.py)按运行编号读取作业和失败步骤，用该次运行的 `head_sha` 定位工作流文件。[测试](https://github.com/chensz-u/issuepilot/blob/main/tests/test_planning.py)覆盖版本定位、工作目录和命令歧义。 |
+| 什么时候给出命令？ | [方案生成逻辑](https://github.com/chensz-u/issuepilot/blob/main/src/issuepilot/planning.py)匹配作业、步骤和项目配置。只有能确定唯一受支持的检查时才推荐命令。缺少故障证据时不生成方案。 |
+| 如何比较两个版本？ | [回放程序](https://github.com/chensz-u/issuepilot/blob/main/src/issuepilot/replay.py)将 GitHub 响应摘录交给实际读取工具，调查结束后再加载答案。[V4 基线](https://github.com/chensz-u/issuepilot/blob/main/scripts/capture_v4.py)从 Git 历史采集。相同 8 例中，验证动作和目录匹配从 3/8 提高到 8/8，关键证据命中从 8/16 提高到 16/16。[逐例 JSON](https://github.com/chensz-u/issuepilot/blob/main/docs/evidence/replay-comparison.json) |
+| 换一个仓库还有用吗？ | 规则定版后，系统从 [thiserror 的三条 Cargo 命令](https://github.com/chensz-u/issuepilot/blob/main/docs/evidence/holdout/inputs/thiserror-nightly.json)中选中实际失败的一条。[追加案例](https://github.com/chensz-u/issuepilot/blob/main/docs/evidence/holdout/comparison.json)、[三次在线调查](https://github.com/chensz-u/issuepilot/blob/main/docs/evidence/live-availability.json)和 [6 例合成回归](https://github.com/chensz-u/issuepilot/blob/main/docs/evidence/investigation-evaluation-v5.json)均单独记录。 |
+| 审批被打断怎么办？ | [LangGraph 工作流](https://github.com/chensz-u/issuepilot/blob/main/src/issuepilot/investigation_graph.py)在审批前持久化检查点。[并发与恢复测试](https://github.com/chensz-u/issuepilot/blob/main/tests/test_investigation_graph.py)覆盖重启恢复、冲突决策和重复提交。[接口测试](https://github.com/chensz-u/issuepilot/blob/main/tests/test_investigation_api.py)验证审计包内容与校验值。 |
+
+## 其他 AI 应用与开发工具
 
 | 项目 | 可以直接检查的内容 |
 | --- | --- |
-| IssuePilot | [工作流](https://github.com/chensz-u/issuepilot/blob/main/src/issuepilot/investigation_graph.py)负责收集证据、生成假设和暂停审批。[测试用例](https://github.com/chensz-u/issuepilot/blob/main/tests/test_investigation_graph.py)覆盖重启恢复、并发审批和重复提交。 |
-| IssuePilot 评测 | [评测程序](https://github.com/chensz-u/issuepilot/blob/main/src/issuepilot/investigation_evaluation.py)使用预置证据。[结果文件](https://github.com/chensz-u/issuepilot/blob/main/docs/evidence/investigation-evaluation.json)记录了 6 个合成案例和 8 项指标，适合检查流程回归，无法估计真实仓库故障的诊断准确率。 |
 | 恒脑日志分析智能体 | [调查流程 #39](https://github.com/lizhikeer/hengnao-autonomous-agent/pull/39)、[输出校验 #56](https://github.com/lizhikeer/hengnao-autonomous-agent/pull/56) 和 [盲测复验 #68](https://github.com/lizhikeer/hengnao-autonomous-agent/pull/68) 均已合入团队主分支。 |
 | AgentDeck | [人工输入测试](https://github.com/chensz-u/agentdeck/blob/main/src/lib/services/human-input-service.test.ts)检查答复与待处理请求的对应关系。[工作目录测试](https://github.com/chensz-u/agentdeck/blob/main/e2e/worktree-v2.spec.ts)检查差异审阅、清理和中断后的恢复入口。 |
 | AgentDeck 验收 | [运行摘要](https://github.com/chensz-u/agentdeck/blob/main/src/components/task-run-summary.tsx)分别显示进程结果、文件改动和人工判断。[浏览器回放](https://github.com/chensz-u/agentdeck/blob/main/e2e/portfolio-evidence.spec.ts)使用临时 Git 仓库和受控适配器，能复现界面与验收记录，无需调用真实模型。 |

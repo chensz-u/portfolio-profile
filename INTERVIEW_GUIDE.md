@@ -2,7 +2,23 @@
 
 [回到作品集](README.md) · [查看代码和测试](PORTFOLIO_EVIDENCE.md)
 
-## IssuePilot 的审批恢复
+## [IssuePilot V5](https://github.com/chensz-u/issuepilot) 的故障回放与审批恢复
+
+**为什么 Rust 项目会收到一条 Python 测试命令？**
+
+V4 一旦找到支持故障报告的证据，就建议运行 `python -m pytest -q`。原来的 6 个合成案例直接提供证据，检查不出真实仓库采用哪种测试工具。回放 Rust 项目 `syn` 的失败运行时，这个问题就暴露出来了。
+
+我让调查流程多读取一次作业详情，按失败提交查找当时的工作流，再匹配作业和步骤。对照[回放截图](https://github.com/chensz-u/issuepilot/blob/main/docs/assets/issuepilot-v5.png)，V5 给出的 `cargo test --all-features --release --tests` 保留了功能开关、构建模式和测试范围。
+
+**什么时候应该停下来让人核对？**
+
+AgentDeck 的测试和构建已经通过，失败的是浏览器依赖安装。直接重跑单元测试无法验证安装环境。V5 标出失败步骤，提示核对运行环境，留空命令。这个案例也解释了为什么 8 次验证动作匹配里只有 7 条命令。
+
+**怎样避免用修复结果提示系统？**
+
+我把故障发生时的 GitHub 响应摘录与后续提交、通过记录和评分答案分开保存。两个版本收到同样的报告，先通过读取工具生成草稿和方案，再用同一套规则计分。每例多读取一次作业详情，关键证据命中从 8/16 提高到 16/16。这个结果衡量的是验证方案与证据引用，不能推算线上根因诊断准确率。
+
+[历史故障与评分口径](https://github.com/chensz-u/issuepilot/blob/main/docs/evidence/historical-replay.md) · [回放与审批测试](https://github.com/chensz-u/issuepilot/blob/main/tests/test_replay.py)
 
 **服务重启后，谁能继续审批？**
 
