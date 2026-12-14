@@ -1,42 +1,45 @@
-# 陈盛漳｜AI 应用后端与 Agent 工程
+# 陈盛漳 · AI 应用开发与 Rust 系统研发
 
-_面向 AI 应用开发、Python 后端与 Agent 工程实习；关注工具调用、证据约束、故障降级、人工审批和可重复验证。_
+我用 Python 和 TypeScript 开发故障排查助手、日志分析智能体和 Codex 任务控制台，也用 Rust 参与 RISC-V 教学内核开发。下面列出了我负责的功能、对应代码和验证方法。
 
-## 主项目
+[项目与代码索引](PORTFOLIO_EVIDENCE.md) · [工程案例与复盘](INTERVIEW_GUIDE.md)
 
-### 1. [IssuePilot](https://github.com/chenyi-c/issuepilot)｜可审计 GitHub 故障调查 Agent
+## 代表项目
 
-个人项目。使用 Python、FastAPI、LangGraph 与 SQLite checkpoint 组织有状态调查流程，只调用五类只读 GitHub 工具；所有判断保留来源链接、工具记录和证据预览，并在人工批准点暂停。
+### [IssuePilot](https://github.com/chensz-u/issuepilot) · GitHub 故障排查助手
 
-- [V4 代码与说明](https://github.com/chenyi-c/issuepilot/tree/main) · [CI](https://github.com/chenyi-c/issuepilot/actions/runs/31621057740) · [真实浏览器截图](https://github.com/chenyi-c/issuepilot/blob/main/docs/assets/issuepilot-v4.png)
-- 验证：后端 51 项测试、前端 2 项测试与构建、Docker Compose 构建均通过；六个固定合成案例用于回归，不代表生产准确率
-- 边界：只读调查，不执行建议命令，不自动发布 GitHub 评论，也不声称替代人工排障
+个人项目，使用 Python、FastAPI、LangGraph 和 SQLite。
 
-### 2. [Log AI Assistant](https://github.com/chenyi-c/log-ai-assistant)｜安全日志异常检测与研判证据链
+输入故障描述后，工作流从仓库文档、Issue、失败的 Actions 运行、近期提交和源码中收集证据。每条建议都能回到对应来源。证据不足或工具报错时，系统阻止批准。服务重启后，待审批任务可以从检查点继续。
 
-校企合作团队项目。我负责 Python 异常检测、事件建模、证据链、脱敏回放、人工复核与 FastAPI 查询；Kafka、Flink、ClickHouse、React 属于团队全链路，不写成个人独立成果。
+[界面截图](https://github.com/chensz-u/issuepilot/blob/main/docs/assets/issuepilot-v4.png) · [调查流程](https://github.com/chensz-u/issuepilot/blob/main/src/issuepilot/investigation_graph.py) · [恢复与并发审批测试](https://github.com/chensz-u/issuepilot/blob/main/tests/test_investigation_graph.py) · [6 个合成案例的评测结果](https://github.com/chensz-u/issuepilot/blob/main/docs/evidence/investigation-evaluation.json)
 
-- [质量收口 PR](https://github.com/chenyi-c/log-ai-assistant/pull/3) · [调查证据](https://github.com/chenyi-c/log-ai-assistant/blob/main/docs/evidence/interview-investigation-demo.md)
-- 验证：Docker CI 覆盖稳定 anomaly_id、去重、ATT&CK 窄范围映射、脱敏证据和复核状态
+### [恒脑日志分析智能体](https://github.com/lizhikeer/hengnao-autonomous-agent) · 调查工作流与评测
 
-### 3. [Campus Resale AI Assist](https://github.com/chenyi-c/campus-resale/pull/2)｜Python 商品发布辅助服务
+校企团队项目。我把混合检索接入调查流程，让检索结果影响后续工具选择。针对模型返回的代码块、嵌套 JSON 和缺失字段，我补充了结构化输出校验，并保留首次调查与复验的差异。
 
-课程团队项目中的个人功能分支。我独立补充 Python/FastAPI 服务，使用 Pydantic 校验 OpenAI-compatible 输出；无密钥、超时、网络失败或非法 JSON 时回退本地规则，高风险规则不能被模型降低。
+已合入的贡献包括 [检索与调查流程 #39](https://github.com/lizhikeer/hengnao-autonomous-agent/pull/39)、[结构化输出修复 #56](https://github.com/lizhikeer/hengnao-autonomous-agent/pull/56) 和 [盲测复验 #68](https://github.com/lizhikeer/hengnao-autonomous-agent/pull/68)。
 
-- [Python 服务 Draft PR](https://github.com/chenyi-c/campus-resale/pull/2) · [功能分支](https://github.com/chenyi-c/campus-resale/tree/codex/python-ai-assist-service)
-- 验证：18 项 Python 测试与 40 条固定脱敏样例覆盖正常商品、高风险词和模型故障；Spring Boot 仅是课程系统兼容层
+### [AgentDeck](https://github.com/chensz-u/agentdeck) · 本地 Codex 任务控制台
 
-## 补充项目
+个人项目，使用 TypeScript、Next.js、SSE 和 Git worktree。
 
-| 项目 | 证明点 | 证据 |
-| --- | --- | --- |
-| [AgentDeck](https://github.com/chenyi-c/agentdeck) | 本地任务生命周期、SSE、worktree 隔离、人工验收 | [PR #4](https://github.com/chenyi-c/agentdeck/pull/4) |
-| [Building Energy MVP](https://github.com/chenyi-c/building-energy-ai-mvp) | BDG2 公开数据子集、来源/时区/缺失处理、工具证据 | [PR #2](https://github.com/chenyi-c/building-energy-ai-mvp/pull/2) |
+每个隔离任务都有独立工作目录和起始提交。用户可以查看运行事件、回答问题，再按起始提交检查差异。任务中断时保留现场，清理前检查未提交的修改。
 
-完整口径见 [项目证据表](PORTFOLIO_EVIDENCE.md)，面试讲解见 [面试指南](INTERVIEW_GUIDE.md)。
+[工作目录管理](https://github.com/chensz-u/agentdeck/blob/main/src/lib/services/worktree-service.ts) · [从创建到清理的浏览器测试](https://github.com/chensz-u/agentdeck/blob/main/e2e/worktree-v2.spec.ts)
 
-## 开源参考与边界
+### [AhaCore](https://github.com/Snowed-night/AhaCore) · Rust 教学内核
 
-- IssuePilot 直接使用 MIT 许可的 [LangGraph](https://github.com/langchain-ai/langgraph)；参考 MIT 许可的 [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) 的精简轨迹思路，未复制其源码
-- 日志项目参考 MIT 许可的 [Presidio](https://github.com/microsoft/presidio) 脱敏思路；具体复用边界记录在各仓库 `THIRD_PARTY_NOTICES.md`
-- 不把固定样例通过数表述为模型准确率，不虚构线上用户、业务收益、生产性能或团队项目所有权
+团队项目。我实现了匿名内存映射与解除映射、Stride 调度和跨页写回。调度实验按进程权重归一化运行量，检查不同权重的进程能否获得相应的执行机会。
+
+[内存映射与调度 PR #4](https://github.com/Snowed-night/AhaCore/pull/4) · [跨页写回 PR #1](https://github.com/Snowed-night/AhaCore/pull/1)
+
+## 其他实践
+
+| 方向 | 项目与个人工作 |
+| --- | --- |
+| 后端与数据 | [Log AI Assistant](https://github.com/Dlalmlurn/log-ai-assistant) · 在团队项目中实现异常事件构建，记录行为相对基线的偏差。 |
+| 商品发布 | [Campus Resale](https://github.com/Dlalmlurn/campus-resale) · 参与卖家发布、审核状态管理和 AI 辅助提醒。 |
+| 工具调用 | [Building Energy](https://github.com/chensz-u/building-energy-ai-mvp) · 用 PostgreSQL 查询和三个分析工具回答能耗问题，返回计算依据。 |
+| 主动建图 | [ActiveSGM + Qwen](https://github.com/chensz-u/ActiveSGM-Qwen-Planner) · 在已有规划器的候选视点中做受约束的选择，记录模型建议与最终决策。 |
+| 机器人仿真 | [C5 自主探索](https://github.com/chensz-u/Aerial_Autonomy_Challenge/tree/main/src/c5_autonomous_exploration) · 在比赛方提供的仿真环境上集成自主探索模块和 Diff-Planner。 |

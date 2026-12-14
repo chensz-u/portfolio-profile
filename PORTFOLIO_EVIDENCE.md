@@ -1,43 +1,38 @@
-# 项目贡献与证据表
+# 项目与代码索引
 
-_用于简历、作品集与面试中的可验证项目表述。_
+[回到作品集](README.md) · [阅读工程复盘](INTERVIEW_GUIDE.md)
 
----
+## AI 应用与开发工具
 
-## 📊 证据矩阵
+| 项目 | 可以直接检查的内容 |
+| --- | --- |
+| IssuePilot | [工作流](https://github.com/chensz-u/issuepilot/blob/main/src/issuepilot/investigation_graph.py)负责收集证据、生成假设和暂停审批。[测试用例](https://github.com/chensz-u/issuepilot/blob/main/tests/test_investigation_graph.py)覆盖重启恢复、并发审批和重复提交。 |
+| IssuePilot 评测 | [评测程序](https://github.com/chensz-u/issuepilot/blob/main/src/issuepilot/investigation_evaluation.py)使用预置证据。[结果文件](https://github.com/chensz-u/issuepilot/blob/main/docs/evidence/investigation-evaluation.json)记录了 6 个合成案例和 8 项指标，适合检查流程回归，无法估计真实仓库故障的诊断准确率。 |
+| 恒脑日志分析智能体 | [调查流程 #39](https://github.com/lizhikeer/hengnao-autonomous-agent/pull/39)、[输出校验 #56](https://github.com/lizhikeer/hengnao-autonomous-agent/pull/56) 和 [盲测复验 #68](https://github.com/lizhikeer/hengnao-autonomous-agent/pull/68) 均已合入团队主分支。 |
+| AgentDeck | [人工输入测试](https://github.com/chensz-u/agentdeck/blob/main/src/lib/services/human-input-service.test.ts)检查答复与待处理请求的对应关系。[工作目录测试](https://github.com/chensz-u/agentdeck/blob/main/e2e/worktree-v2.spec.ts)检查差异审阅、清理和中断后的恢复入口。 |
 
-| 项目 | 个人贡献重点 | 已验证证据 | 不应声称 |
-| --- | --- | --- | --- |
-| IssuePilot | LangGraph 调查图、只读 GitHub 工具、SQLite checkpoint、证据约束、人工批准与审计导出 | 后端 51 项测试；前端 2 项测试与构建；Docker Compose 构建；[CI run](https://github.com/chenyi-c/issuepilot/actions/runs/31621057740) | 自动修复、命令执行、自动发布、生产准确率 |
-| Log AI Assistant | 调查支持模块、ClickHouse helper 边界、脱敏证据、Windows 跨进程锁、质量门禁 | Docker 后端/前端 CI；JSON/Markdown golden evidence；[PR #3](https://github.com/chenyi-c/log-ai-assistant/pull/3) | 模型自主决策、零漏洞、完整生产部署 |
-| Campus Resale AI Assist | 个人 Draft PR 中的 Python/FastAPI 服务、结构化输出校验、规则风险下限、故障回退与脱敏评测 | 18 项 Python 测试；40 条固定脱敏样例；[Draft PR #2](https://github.com/chenyi-c/campus-resale/pull/2) | 整个平台个人所有、Java 主导开发、自动审核或真实市场效果 |
-| AgentDeck | 任务运行闭环、人工验收、运行摘要、浏览器证据与 CI | 143 个单元测试；7 个浏览器流程；[PR #4](https://github.com/chenyi-c/agentdeck/pull/4) CI 通过 | 云端、多用户、任意 Agent 编排、数据库运行时 |
-| Building Energy MVP | BDG2 数据准备、来源校验、时区规范化、缺失分析、数据库迁移 | 2,184 小时候选、2,180 行联结、99.82% 联结率、27 个测试；[PR #2](https://github.com/chenyi-c/building-energy-ai-mvp/pull/2) | LLM/RAG/MCP、故障分类准确率、节能效果 |
+## Rust 与系统开发
 
-## 🔗 主项目代码证据
+| 项目 | 可以直接检查的内容 |
+| --- | --- |
+| AhaCore 内存与调度 | [PR #4](https://github.com/Snowed-night/AhaCore/pull/4) 记录了匿名映射、解除映射与 Stride 调度。该次 QEMU 验证中，按权重归一化后的运行量最大值与最小值之比为 1.043，实验要求小于 1.5。 |
+| AhaCore 系统调用 | [PR #1](https://github.com/Snowed-night/AhaCore/pull/1) 实现 `sys_get_time`，处理返回数据跨越用户页边界的情况。 |
 
-### IssuePilot
+## 业务后端与数据分析
 
-- [V4 CI](https://github.com/chenyi-c/issuepilot/actions/runs/31621057740)
-- [固定评测 JSON](https://github.com/chenyi-c/issuepilot/blob/main/docs/evidence/investigation-evaluation.json)
-- [真实浏览器截图](https://github.com/chenyi-c/issuepilot/blob/main/docs/assets/issuepilot-v4.png)
+| 项目 | 可以直接检查的内容 |
+| --- | --- |
+| Log AI Assistant | 团队仓库保留了[异常事件构建与单元测试](https://github.com/Dlalmlurn/log-ai-assistant/commit/8064e70f775598c56cfbfd7e2d800096ad4f3c05)和[基线偏差写入与测试](https://github.com/Dlalmlurn/log-ai-assistant/commit/ba13edae5da19b8a1d8eccaf47c7081b8adb6af7)。 |
+| Campus Resale | [团队仓库中的功能提交](https://github.com/Dlalmlurn/campus-resale/commit/35f875644aa68ba6032a0499b3d26984f380f7eb)包含商品信息、AI 审核提醒和服务测试。个人另做的 Python 发布辅助实验见[模型故障处理](INTERVIEW_GUIDE.md#商品发布辅助)。 |
+| Building Energy | 公开版本使用 [12 条人工样例](https://github.com/chensz-u/building-energy-ai-mvp/blob/main/data/energy_readings_sample.csv)。[分析工具](https://github.com/chensz-u/building-energy-ai-mvp/blob/main/app/tools.py)计算日趋势、异常高值和温度相关性。[20 个问题](https://github.com/chensz-u/building-energy-ai-mvp/blob/main/evaluation/questions_v1.jsonl)用于检查路由和结果依据。 |
 
-### AgentDeck（补充）
+## 主动建图与机器人仿真
 
-- [人工验收与运行摘要 PR](https://github.com/chenyi-c/agentdeck/pull/4)
-- [真实渲染截图](https://github.com/chenyi-c/agentdeck/blob/master/docs/assets/agentdeck-acceptance-summary.png)
-- [CI workflow](https://github.com/chenyi-c/agentdeck/blob/master/.github/workflows/ci.yml)
+| 项目 | 可以直接检查的内容 |
+| --- | --- |
+| ActiveSGM + Qwen | [实验说明](https://github.com/chensz-u/ActiveSGM-Qwen-Planner)对比只记录模型建议与满足条件时采纳建议两种模式。实验范围为 Replica 的 `office0` 场景。 |
+| C5 自主探索 | [自主探索测试](https://github.com/chensz-u/Aerial_Autonomy_Challenge/blob/main/src/c5_autonomous_exploration/test/test_autonomous_exploration.cpp)和[规划器接口测试](https://github.com/chensz-u/Aerial_Autonomy_Challenge/blob/main/src/diff_planner/plan_manage/test/c5_planner_bridge_core_test.cpp)位于基于赛事仓库开发的分支。 |
 
-### Log AI Assistant
+## 开源基础
 
-- [调查证据 Markdown](https://github.com/chenyi-c/log-ai-assistant/blob/main/docs/evidence/interview-investigation-demo.md)
-- [调查证据 JSON](https://github.com/chenyi-c/log-ai-assistant/blob/main/docs/evidence/interview-investigation-demo.json)
-- [质量审计](https://github.com/chenyi-c/log-ai-assistant/blob/main/docs/12_engineering_quality_audit.md)
-
-## ✅ 简历可用表述
-
-- IssuePilot：实现带 SQLite checkpoint 的 LangGraph 调查流程，将只读工具结果组织为可引用证据，并在人工批准点暂停；不执行建议命令或自动发布
-- Log AI Assistant：构建规则优先、证据驱动的日志调查链路，补齐脱敏回放、跨进程幂等与 Docker CI
-- Campus Resale：在课程团队系统的个人分支中独立补充 Python/FastAPI 发布辅助服务，以 Pydantic、规则风险下限和固定 mock 回放验证故障降级
-- AgentDeck：实现本地 Agent 任务的运行、Review、人工验收与摘要闭环，并用单元测试和浏览器流程验证
-- Building Energy MVP：将人工样例替换为 BDG2 公开数据子集，显式处理来源、时区、缺失值、精度和旧数据库迁移
+IssuePilot 使用 [LangGraph](https://github.com/langchain-ai/langgraph) 管理工作流，轨迹设计参考 [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent)。日志项目的脱敏设计参考 [Presidio](https://github.com/data-privacy-stack/presidio)。ActiveSGM 和 C5 均在已有研究或比赛代码上扩展，原始方法与上游项目见各仓库说明。
