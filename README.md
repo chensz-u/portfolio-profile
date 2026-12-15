@@ -1,6 +1,6 @@
-# 陈盛漳 · AI 应用开发与 Rust 系统研发
+# 陈盛漳 · AI 应用、后端与 Rust 系统开发
 
-我用 Python 和 TypeScript 开发智能体、开发者工具和数据服务，也用 Rust 参与 RISC-V 教学内核开发。这里收录了我的个人项目和在团队仓库中合入的代码。
+我用 Python 和 TypeScript 开发智能体与开发者工具，用 Java 和 PostgreSQL 实现交易服务，也参与了 Rust 教学内核开发。这里列出我在个人和团队项目中负责的功能、实现代码和评测结果。
 
 [项目与代码索引](PORTFOLIO_EVIDENCE.md) · [工程案例与复盘](INTERVIEW_GUIDE.md)
 
@@ -18,6 +18,28 @@
 | 草稿命中关键证据（失败运行、对应版本的工作流） | 8/16 | **16/16** |
 
 [90 秒演示](https://github.com/chensz-u/issuepilot/blob/main/docs/demo/90-second-demo.md) · [Rust 故障回放截图](https://github.com/chensz-u/issuepilot/blob/main/docs/assets/issuepilot-v5.png) · [逐例结果与评分方法](https://github.com/chensz-u/issuepilot/blob/main/docs/evidence/historical-replay.md) · [验证方案生成代码](https://github.com/chensz-u/issuepilot/blob/main/src/issuepilot/planning.py)
+
+## 团队项目中的个人改进
+
+### [Code Navi](https://github.com/chensz-u/code-navi) · 多源论文检索
+
+**Python · BM25 · 倒数排名融合（RRF）**
+
+同一篇论文在不同来源可能有多个标题，同名论文也可能有不同的 DOI。我在 CODE-NAVI-X 团队项目中改进了 OpenAlex、Crossref 和 arXiv 的结果排序与去重。系统结合文本匹配度与各来源的排名，在标识符冲突时保留独立记录。
+
+固定 78 条合成题录，用 24 条中文、英文和中英混合查询离线对比。**Recall@3 从 47.92% 提高到 70.83%**。322 对不同论文中，误合并从 9 对降到 0 对。21 对同一论文中，仍有 1 对未能合并。
+
+[检索实现](https://github.com/chensz-u/code-navi/blob/main/src/code_navi/research/academic.py) · [离线评测与失败案例](https://github.com/chensz-u/code-navi/blob/main/docs/development/academic-search-evaluation.md) · [团队署名](https://github.com/chensz-u/code-navi/blob/main/CONTRIBUTORS.md)
+
+### [Campus Resale](https://github.com/chensz-u/campus-resale) · 二手商品交易与搜索
+
+**Java 21 · Spring Boot · PostgreSQL · React**
+
+我在课程团队中负责卖家发布与内容审核，随后在个人分支上改进下单、支付回调和商品搜索。在 PostgreSQL 集成测试中，32 个买家同时抢购同一件商品，**只有 1 笔订单成功**。同一买家用相同条件重试 32 次，返回同一个占用中的订单号。
+
+在 10 万条合成商品的本地单关键词测试中，将列表与总数合并查询后，服务层 P95 从 311 毫秒降到 203 毫秒。完整后端测试中复测为 211 毫秒。
+
+[订单并发与事务验证](https://github.com/chensz-u/campus-resale/blob/16eec692bcce2792bb194b322d17e1cd486a7b41/docs/开发指南/订单并发与事务验证.md) · [搜索实测与执行计划](https://github.com/chensz-u/campus-resale/blob/16eec692bcce2792bb194b322d17e1cd486a7b41/docs/开发指南/商品搜索与性能评测.md) · [GitHub CI](https://github.com/chensz-u/campus-resale/actions/runs/49542677439)
 
 ## 其他代表项目
 
@@ -60,6 +82,5 @@
 | 方向 | 项目与个人工作 |
 | --- | --- |
 | 后端与数据 | [Log AI Assistant](https://github.com/Dlalmlurn/log-ai-assistant) · 在团队项目中实现异常事件构建，记录行为相对基线的偏差。 |
-| 商品发布 | [Campus Resale](https://github.com/Dlalmlurn/campus-resale) · 参与卖家发布、审核状态管理和 AI 辅助提醒。 |
 | 主动建图 | [ActiveSGM + Qwen](https://github.com/chensz-u/ActiveSGM-Qwen-Planner) · 在已有规划器的候选视点中做受约束的选择，记录模型建议与最终决策。 |
 | 机器人仿真 | [C5 自主探索](https://github.com/chensz-u/Aerial_Autonomy_Challenge/tree/main/src/c5_autonomous_exploration) · 在比赛方提供的仿真环境上集成自主探索模块和 Diff-Planner。 |
