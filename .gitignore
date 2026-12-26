@@ -1,0 +1,7 @@
+
+# Local agent artifacts
+.codex/
+.workbuddy/
+.claude/
+.worktrees/
+docs/superpowers/
